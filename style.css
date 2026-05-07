@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  color: #fff;
+  padding: 30px 0 20px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 翻面板组 */
+.panel-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .panel-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.panel-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #495057;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-sm {
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.2s;
+}
+
+.btn-sm:hover {
+  background: #667eea;
+  color: #fff;
+  border-color: #667eea;
+}
+
+textarea {
+  flex: 1;
+  border: none;
+  padding: 20px;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  min-height: 280px;
+  color: #333;
+}
+
+textarea::placeholder {
+  color: #adb5bd;
+}
+
+.char-count {
+  padding: 8px 20px;
+  font-size: 0.78rem;
+  color: #868e96;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.output-content {
+  flex: 1;
+  padding: 20px;
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+  word-wrap: break-word;
+}
+
+.output-content .placeholder {
+  color: #adb5bd;
+}
+
+.status-bar {
+  padding: 8px 20px;
+  font-size: 0.78rem;
+  color: #868e96;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  min-height: 32px;
+}
+
+.status-bar.error {
+  color: #e03131;
+}
+
+.status-bar.success {
+  color: #2f9e44;
+}
+
+/* URL 翻译 */
+.url-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.url-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  color: #495057;
+}
+
+.url-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.url-input-group input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.url-input-group input:focus {
+  border-color: #667eea;
+}
+
+.url-input-group button {
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.url-input-group button:hover {
+  background: #5a6fd6;
+}
+
+.url-input-group button:disabled {
+  background: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* 网页结果 */
+.web-result {
+  margin-top: 20px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.web-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.web-result-header h3 {
+  font-size: 0.95rem;
+  color: #495057;
+}
+
+.web-content {
+  padding: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+}
+
+/* Loading 动画 */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.translating {
+  animation: pulse 1.2s ease-in-out infinite;
+}

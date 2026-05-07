@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实时翻译 - English to 中文</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌐 网页实时翻译</h1>
+      <p class="subtitle">输入英文内容，实时翻译为中文</p>
+    </header>
+
+    <main>
+      <!-- 文本翻译区域 -->
+      <section class="translate-section">
+        <div class="panel-group">
+          <div class="panel panel-input">
+            <div class="panel-header">
+              <span class="panel-label">English</span>
+              <div class="panel-actions">
+                <button id="clearBtn" class="btn-sm" title="清空">✕ 清空</button>
+                <button id="pasteBtn" class="btn-sm" title="粘贴">📋 粘贴</button>
+              </div>
+            </div>
+            <textarea id="inputText" placeholder="在此输入或粘贴英文内容...&#10;&#10;Hello, how are you today?" autofocus></textarea>
+            <div class="char-count"><span id="charCount">0</span> 字符</div>
+          </div>
+
+          <div class="panel panel-output">
+            <div class="panel-header">
+              <span class="panel-label">中文翻译</span>
+              <div class="panel-actions">
+                <button id="copyBtn" class="btn-sm" title="复制">📋 复制</button>
+                <button id="swapBtn" class="btn-sm" title="交换语言方向">⇄ 互换</button>
+              </div>
+            </div>
+            <div id="outputBox" class="output-content">
+              <span class="placeholder">翻译结果将在这里显示...</span>
+            </div>
+            <div id="statusBar" class="status-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 网页翻译区域 -->
+      <section class="url-section">
+        <h2>或翻译整个网页</h2>
+        <div class="url-input-group">
+          <input type="url" id="urlInput" placeholder="输入英文网页 URL，如 https://example.com">
+          <button id="translateUrlBtn">翻译网页</button>
+        </div>
+        <div id="webResult" class="web-result" style="display:none;">
+          <div class="web-result-header">
+            <h3>翻译结果</h3>
+            <button id="closeWebResult" class="btn-sm">✕ 关闭</button>
+          </div>
+          <div id="webContent" class="web-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>使用 MyMemory 免费翻译 API | 实时翻译延迟约 500ms</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
